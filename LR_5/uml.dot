@@ -1,0 +1,28 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", nodesep=0.35, ranksep=0.55, pad=0.25,
+         label="Лабораторная работа № 5 — Вариант 16
+Фабричный метод", labelloc=t, fontname="DejaVu Sans", fontsize=20];
+  node [shape=record, fontname="DejaVu Sans", fontsize=11, color="#34516b", penwidth=1.2];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#34516b"];
+  PersonCreator [label="{«abstract» PersonCreator|+ create(**data): Person «abstract»\l+ display_card(**data): Person\l}", style=filled, fillcolor="#edf3f8"];
+  BasicPersonCreator [label="{BasicPersonCreator|+ create(**data): Person\l}"];
+  StudentCreator [label="{StudentCreator|+ create(**data): Student\l}"];
+  TeacherCreator [label="{TeacherCreator|+ create(**data): Teacher\l}"];
+  HeadCreator [label="{HeadCreator|+ create(**data): DepartmentHead\l}"];
+  Person [label="{Person|- __surname: str\l- __first_name: str\l- __patronymic: str or None\l- __birth_date: date\l|+ calculate_age(): int\l+ get_initials(): str\l+ display_info(): None\l+ __str__(): str\l}", style=filled, fillcolor="#edf3f8"];
+  Student [label="{Student|- __course: int\l- __group: str\l|+ calculate_age(date or str): int\l+ display_info(): None\l+ __str__(): str\l}"];
+  Teacher [label="{Teacher|- __department: str\l- __subject: str\l|+ __str__(): str\l}"];
+  DepartmentHead [label="{DepartmentHead|- __academic_degree: str\l|+ __str__(): str\l}"];
+  {rank=same; BasicPersonCreator; StudentCreator; TeacherCreator; HeadCreator;}
+  {rank=same; Student; Teacher;}
+  PersonCreator -> {BasicPersonCreator StudentCreator TeacherCreator HeadCreator} [dir=back, arrowtail=empty];
+  Person -> {Student Teacher} [dir=back, arrowtail=empty];
+  Teacher -> DepartmentHead [dir=back, arrowtail=empty];
+  BasicPersonCreator -> Person [style=dashed, label="creates", arrowhead=vee];
+  StudentCreator -> Student [style=dashed, label="creates", arrowhead=vee];
+  TeacherCreator -> Teacher [style=dashed, label="creates", arrowhead=vee];
+  HeadCreator -> DepartmentHead [style=dashed, label="creates", arrowhead=vee];
+  PersonCreator -> Person [style=dashed, label="uses", arrowhead=vee, constraint=false];
+  StudentCreator -> Person [style=invis];
+  TeacherCreator -> Person [style=invis];
+}

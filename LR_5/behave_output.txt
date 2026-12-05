@@ -1,0 +1,51 @@
+Функционал: Карточки участников университета # features/cards.feature:2
+  Создатели предоставляют общий способ получения карточек из лабораторной № 2.
+  Структура сценария: Создание карточки выбранного типа -- @1.1   # features/cards.feature:13
+    Допустим выбран создатель "BasicPersonCreator"                # features/steps/card_steps.py:15
+    Когда создаётся карточка с корректными данными                # features/steps/card_steps.py:34
+    Тогда получен объект класса "Person"                          # features/steps/card_steps.py:39
+    И инициалы равны "И. О."                                      # features/steps/card_steps.py:44
+
+  Структура сценария: Создание карточки выбранного типа -- @1.2   # features/cards.feature:14
+    Допустим выбран создатель "StudentCreator"                    # features/steps/card_steps.py:15
+    Когда создаётся карточка с корректными данными                # features/steps/card_steps.py:34
+    Тогда получен объект класса "Student"                         # features/steps/card_steps.py:39
+    И инициалы равны "И. О."                                      # features/steps/card_steps.py:44
+
+  Структура сценария: Создание карточки выбранного типа -- @1.3   # features/cards.feature:15
+    Допустим выбран создатель "TeacherCreator"                    # features/steps/card_steps.py:15
+    Когда создаётся карточка с корректными данными                # features/steps/card_steps.py:34
+    Тогда получен объект класса "Teacher"                         # features/steps/card_steps.py:39
+    И инициалы равны "И. О."                                      # features/steps/card_steps.py:44
+
+  Структура сценария: Создание карточки выбранного типа -- @1.4   # features/cards.feature:16
+    Допустим выбран создатель "HeadCreator"                       # features/steps/card_steps.py:15
+    Когда создаётся карточка с корректными данными                # features/steps/card_steps.py:34
+    Тогда получен объект класса "DepartmentHead"                  # features/steps/card_steps.py:39
+    И инициалы равны "И. О."                                      # features/steps/card_steps.py:44
+
+  Структура сценария: Возраст около дня рождения -- @1.1   # features/cards.feature:25
+    Допустим создан студент с датой рождения "2006-09-15"  # features/steps/card_steps.py:49
+    Когда вычисляется возраст на "2026-09-14"              # features/steps/card_steps.py:56
+    Тогда возраст равен 19                                 # features/steps/card_steps.py:61
+
+  Структура сценария: Возраст около дня рождения -- @1.2   # features/cards.feature:26
+    Допустим создан студент с датой рождения "2006-09-15"  # features/steps/card_steps.py:49
+    Когда вычисляется возраст на "2026-09-15"              # features/steps/card_steps.py:56
+    Тогда возраст равен 20                                 # features/steps/card_steps.py:61
+
+  Сценарий: Нельзя создать студента с нулевым курсом  # features/cards.feature:28
+    Допустим выбран создатель "StudentCreator"        # features/steps/card_steps.py:15
+    Когда создаётся студент с курсом 0                # features/steps/card_steps.py:66
+    Тогда появляется ошибка о номере курса            # features/steps/card_steps.py:76
+
+  Сценарий: Карточка студента отображает его группу  # features/cards.feature:33
+    Допустим выбран создатель "StudentCreator"       # features/steps/card_steps.py:15
+    Когда выводится карточка с корректными данными   # features/steps/card_steps.py:82
+    Тогда вывод содержит "ПИ-216"                    # features/steps/card_steps.py:90
+    И вывод содержит "Показатель"                    # features/steps/card_steps.py:90
+
+1 feature passed, 0 failed, 0 skipped
+8 scenarios passed, 0 failed, 0 skipped
+29 steps passed, 0 failed, 0 skipped, 0 undefined
+Took 0m0.001s

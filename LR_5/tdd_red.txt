@@ -1,0 +1,211 @@
+FFFFFFF.                                                                 [100%]
+=================================== FAILURES ===================================
+____ test_creator_returns_expected_object[BasicPersonCreator-Person-extra0] ____
+
+creator_class = <class 'lab_python_oop.basic_person_creator.BasicPersonCreator'>
+product_class = <class 'lab_python_oop.person.Person'>, extra = {}
+
+    @pytest.mark.parametrize(
+        "creator_class, product_class, extra",
+        [
+            (BasicPersonCreator, Person, {}),
+            (StudentCreator, Student, {"course": 2, "group": "ПИ-216"}),
+            (TeacherCreator, Teacher, {"department": "Информатика", "subject": "Python"}),
+            (HeadCreator, DepartmentHead, {
+                "department": "Информатика",
+                "subject": "Python",
+                "academic_degree": "кандидат наук",
+            }),
+        ],
+    )
+    def test_creator_returns_expected_object(creator_class, product_class, extra):
+        data = {**common_data(), **extra}
+>       person = creator_class().create(**data)
+
+tests/test_creators.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.basic_person_creator.BasicPersonCreator object at 0x7f76a9b5b770>
+data = {'birth_date': datetime.date(2006, 9, 15), 'first_name': 'Иван', 'patronymic': 'Олегович', 'surname': 'Иванов'}
+
+    def create(self, **data) -> Person:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/basic_person_creator.py:12: NotImplementedError
+_____ test_creator_returns_expected_object[StudentCreator-Student-extra1] ______
+
+creator_class = <class 'lab_python_oop.student_creator.StudentCreator'>
+product_class = <class 'lab_python_oop.student.Student'>
+extra = {'course': 2, 'group': 'ПИ-216'}
+
+    @pytest.mark.parametrize(
+        "creator_class, product_class, extra",
+        [
+            (BasicPersonCreator, Person, {}),
+            (StudentCreator, Student, {"course": 2, "group": "ПИ-216"}),
+            (TeacherCreator, Teacher, {"department": "Информатика", "subject": "Python"}),
+            (HeadCreator, DepartmentHead, {
+                "department": "Информатика",
+                "subject": "Python",
+                "academic_degree": "кандидат наук",
+            }),
+        ],
+    )
+    def test_creator_returns_expected_object(creator_class, product_class, extra):
+        data = {**common_data(), **extra}
+>       person = creator_class().create(**data)
+
+tests/test_creators.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.student_creator.StudentCreator object at 0x7f76a9b62810>
+data = {'birth_date': datetime.date(2006, 9, 15), 'course': 2, 'first_name': 'Иван', 'group': 'ПИ-216', ...}
+
+    def create(self, **data) -> Student:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/student_creator.py:12: NotImplementedError
+_____ test_creator_returns_expected_object[TeacherCreator-Teacher-extra2] ______
+
+creator_class = <class 'lab_python_oop.teacher_creator.TeacherCreator'>
+product_class = <class 'lab_python_oop.teacher.Teacher'>
+extra = {'department': 'Информатика', 'subject': 'Python'}
+
+    @pytest.mark.parametrize(
+        "creator_class, product_class, extra",
+        [
+            (BasicPersonCreator, Person, {}),
+            (StudentCreator, Student, {"course": 2, "group": "ПИ-216"}),
+            (TeacherCreator, Teacher, {"department": "Информатика", "subject": "Python"}),
+            (HeadCreator, DepartmentHead, {
+                "department": "Информатика",
+                "subject": "Python",
+                "academic_degree": "кандидат наук",
+            }),
+        ],
+    )
+    def test_creator_returns_expected_object(creator_class, product_class, extra):
+        data = {**common_data(), **extra}
+>       person = creator_class().create(**data)
+
+tests/test_creators.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.teacher_creator.TeacherCreator object at 0x7f76a9a20a10>
+data = {'birth_date': datetime.date(2006, 9, 15), 'department': 'Информатика', 'first_name': 'Иван', 'patronymic': 'Олегович', ...}
+
+    def create(self, **data) -> Teacher:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/teacher_creator.py:12: NotImplementedError
+___ test_creator_returns_expected_object[HeadCreator-DepartmentHead-extra3] ____
+
+creator_class = <class 'lab_python_oop.head_creator.HeadCreator'>
+product_class = <class 'lab_python_oop.department_head.DepartmentHead'>
+extra = {'academic_degree': 'кандидат наук', 'department': 'Информатика', 'subject': 'Python'}
+
+    @pytest.mark.parametrize(
+        "creator_class, product_class, extra",
+        [
+            (BasicPersonCreator, Person, {}),
+            (StudentCreator, Student, {"course": 2, "group": "ПИ-216"}),
+            (TeacherCreator, Teacher, {"department": "Информатика", "subject": "Python"}),
+            (HeadCreator, DepartmentHead, {
+                "department": "Информатика",
+                "subject": "Python",
+                "academic_degree": "кандидат наук",
+            }),
+        ],
+    )
+    def test_creator_returns_expected_object(creator_class, product_class, extra):
+        data = {**common_data(), **extra}
+>       person = creator_class().create(**data)
+
+tests/test_creators.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.head_creator.HeadCreator object at 0x7f76a9a219a0>
+data = {'academic_degree': 'кандидат наук', 'birth_date': datetime.date(2006, 9, 15), 'department': 'Информатика', 'first_name': 'Иван', ...}
+
+    def create(self, **data) -> DepartmentHead:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/head_creator.py:12: NotImplementedError
+_____________ test_repeated_creation_produces_independent_objects ______________
+
+    def test_repeated_creation_produces_independent_objects():
+        creator = StudentCreator()
+        data = {**common_data(), "course": 2, "group": "ПИ-216"}
+>       first = creator.create(**data)
+
+tests/test_creators.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.student_creator.StudentCreator object at 0x7f76a9a22060>
+data = {'birth_date': datetime.date(2006, 9, 15), 'course': 2, 'first_name': 'Иван', 'group': 'ПИ-216', ...}
+
+    def create(self, **data) -> Student:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/student_creator.py:12: NotImplementedError
+__________________ test_invalid_course_is_rejected_by_factory __________________
+
+    def test_invalid_course_is_rejected_by_factory():
+        with pytest.raises(ValueError, match="курса"):
+>           StudentCreator().create(**common_data(), course=0, group="ПИ-216")
+
+tests/test_creators.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.student_creator.StudentCreator object at 0x7f76a9a23a40>
+data = {'birth_date': datetime.date(2006, 9, 15), 'course': 0, 'first_name': 'Иван', 'group': 'ПИ-216', ...}
+
+    def create(self, **data) -> Student:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/student_creator.py:12: NotImplementedError
+__________________ test_common_algorithm_calls_factory_method __________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7f76a9a28920>
+
+    def test_common_algorithm_calls_factory_method(capsys):
+>       student = StudentCreator().display_card(
+            **common_data(), course=2, group="ПИ-216"
+        )
+
+tests/test_creators.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lab_python_oop/person_creator.py:20: in display_card
+    person = self.create(**data)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <lab_python_oop.student_creator.StudentCreator object at 0x7f76a9a289e0>
+data = {'birth_date': datetime.date(2006, 9, 15), 'course': 2, 'first_name': 'Иван', 'group': 'ПИ-216', ...}
+
+    def create(self, **data) -> Student:
+        """Передаёт данные конструктору выбранного класса."""
+>       raise NotImplementedError("Фабричный метод ещё не реализован")
+E       NotImplementedError: Фабричный метод ещё не реализован
+
+lab_python_oop/student_creator.py:12: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_creators.py::test_creator_returns_expected_object[BasicPersonCreator-Person-extra0]
+FAILED tests/test_creators.py::test_creator_returns_expected_object[StudentCreator-Student-extra1]
+FAILED tests/test_creators.py::test_creator_returns_expected_object[TeacherCreator-Teacher-extra2]
+FAILED tests/test_creators.py::test_creator_returns_expected_object[HeadCreator-DepartmentHead-extra3]
+FAILED tests/test_creators.py::test_repeated_creation_produces_independent_objects
+FAILED tests/test_creators.py::test_invalid_course_is_rejected_by_factory - N...
+FAILED tests/test_creators.py::test_common_algorithm_calls_factory_method - N...
+7 failed, 1 passed in 0.03s

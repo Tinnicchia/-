@@ -1,0 +1,32 @@
+Name: tabulate
+Version: 0.9.0
+Summary: Pretty-print tabular data
+Home-page: https://github.com/astanin/python-tabulate
+Author: 
+Author-email: Sergey Astanin <s.astanin@gmail.com>
+License: MIT
+Location: /workspace/scratch/069d9d627f6d/lab5/.venv/lib/python3.12/site-packages
+Requires: 
+Required-by: 
+---
+Name: pytest
+Version: 8.3.5
+Summary: pytest: simple powerful testing with Python
+Home-page: https://docs.pytest.org/en/latest/
+Author: Holger Krekel, Bruno Oliveira, Ronny Pfannschmidt, Floris Bruynooghe, Brianna Laugher, Florian Bruhin, Others (See AUTHORS)
+Author-email: 
+License: MIT
+Location: /workspace/scratch/069d9d627f6d/lab5/.venv/lib/python3.12/site-packages
+Requires: iniconfig, packaging, pluggy
+Required-by: 
+---
+Name: behave
+Version: 1.2.6
+Summary: behave is behaviour-driven development, Python style
+Home-page: http://github.com/behave/behave
+Author: Jens Engel, Benno Rice and Richard Jones
+Author-email: behave-users@googlegroups.com
+License: BSD
+Location: /workspace/scratch/069d9d627f6d/lab5/.venv/lib/python3.12/site-packages
+Requires: parse, parse-type, six
+Required-by: 

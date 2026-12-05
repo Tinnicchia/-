@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.3.5, pluggy-1.7.0 -- /workspace/scratch/069d9d627f6d/lab5/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/scratch/069d9d627f6d/lab5
+collecting ... collected 26 items
+
+tests/test_creators.py::test_creator_returns_expected_object[BasicPersonCreator-Person-extra0] PASSED [  3%]
+tests/test_creators.py::test_creator_returns_expected_object[StudentCreator-Student-extra1] PASSED [  7%]
+tests/test_creators.py::test_creator_returns_expected_object[TeacherCreator-Teacher-extra2] PASSED [ 11%]
+tests/test_creators.py::test_creator_returns_expected_object[HeadCreator-DepartmentHead-extra3] PASSED [ 15%]
+tests/test_creators.py::test_repeated_creation_produces_independent_objects PASSED [ 19%]
+tests/test_creators.py::test_invalid_course_is_rejected_by_factory PASSED [ 23%]
+tests/test_creators.py::test_common_algorithm_calls_factory_method PASSED [ 26%]
+tests/test_creators.py::test_abstract_creator_cannot_be_instantiated PASSED [ 30%]
+tests/test_people.py::test_age[on_date0-19] PASSED                       [ 34%]
+tests/test_people.py::test_age[on_date1-20] PASSED                       [ 38%]
+tests/test_people.py::test_age[on_date2-20] PASSED                       [ 42%]
+tests/test_people.py::test_age[2026-09-15-20] PASSED                     [ 46%]
+tests/test_people.py::test_initials_with_and_without_patronymic PASSED   [ 50%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[surname- ] PASSED [ 53%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[first_name-] PASSED [ 57%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[patronymic- ] PASSED [ 61%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[course-0] PASSED [ 65%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[course-True] PASSED [ 69%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[course-1.5] PASSED [ 73%]
+tests/test_people.py::test_invalid_assignment_preserves_old_value[group-] PASSED [ 76%]
+tests/test_people.py::test_future_birth_date PASSED                      [ 80%]
+tests/test_people.py::test_age_before_birth PASSED                       [ 84%]
+tests/test_people.py::test_invalid_date_string[2026-02-30] PASSED        [ 88%]
+tests/test_people.py::test_invalid_date_string[20260915] PASSED          [ 92%]
+tests/test_people.py::test_invalid_date_string[\u043d\u0435 \u0434\u0430\u0442\u0430] PASSED [ 96%]
+tests/test_people.py::test_different_display_method_in_two_children PASSED [100%]
+
+============================== 26 passed in 0.03s ==============================
